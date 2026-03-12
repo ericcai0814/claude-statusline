@@ -1,0 +1,42 @@
+{
+  "name": "@ericcai/claude-statusline",
+  "version": "1.0.0",
+  "description": "CLI installer for Claude Code statusline — context gauge, cost, rate limits at a glance",
+  "type": "module",
+  "main": "dist/index.mjs",
+  "bin": {
+    "claude-statusline": "dist/index.mjs"
+  },
+  "files": [
+    "dist",
+    "scripts"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "cli",
+    "claude",
+    "claude-code",
+    "statusline",
+    "developer-tools"
+  ],
+  "author": "Eric Cai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ericcai0814/claude-statusline.git"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.0",
+    "tsdown": "^0.20.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

@@ -1,16 +1,18 @@
 # @ericcai/claude-statusline
 
-A rich statusline for Claude Code — context gauge, cost tracking, rate limits, and more.
+A powerline-styled statusline for Claude Code — context gauge, git status, rate limits, and more.
 
 ![Preview](docs/preview.png)
 
 ## Features
 
+- Powerline-style segments with truecolor backgrounds and `` / `` dividers
 - Context window gauge with color-coded percentage
-- Session cost and duration tracking
-- Lines added/removed counter
+- Git branch with dirty marker (falls back to worktree name)
+- Pull request status badge (approved / changes requested / draft / open)
 - Rate limit usage bars (current / weekly / extra)
 - Effort level indicator
+- Vim mode indicator
 - Workspace path display
 
 ## 顯示的即時資訊
@@ -19,18 +21,20 @@ statusline 會即時顯示下列資訊，分為兩個區塊：**主狀態列**�
 
 ### 主狀態列（第 1 行）
 
+各欄位以 powerline 區段呈現，相鄰段以實心箭頭 `` 銜接；當兩段底色相同時，自動降級為細線分隔 ``。欄位依顯示順序如下（條件式欄位僅在符合條件時出現）：
+
 | 欄位 | 範例 | 說明 |
 |------|------|------|
-| 模型名稱 | `Opus 4.7 (1M context)` | 目前使用的 Claude 模型（cyan） |
-| Workspace | `obsidian-data` | 目前工作目錄；若為 project 子資料夾則顯示 `project/sub/path`（yellow） |
-| 超過 200K 警告 | `[>200K]` | 僅在 `exceeds_200k_tokens=true` 時顯示（red） |
-| Context gauge | `██████████` | 10 格長條，顯示剩餘 context 比例（>50% 綠、20–50% 黃、≤20% 紅） |
-| 剩餘百分比 | `86%` | context window 剩餘百分比 |
-| 成本 | `$0.00` | 本 session 的累計成本（magenta） |
-| 持續時間 | `5m 23s` | session 總時長，自動切換 `Xs` / `Xm Ys` |
-| 行數變動 | `+42 -7` | 本 session 新增／刪除行數（僅在非零時顯示） |
-| Output style | `explanatory` | 非 `default` 時才顯示（dim gray） |
-| Effort level | `● high` | 讀取 `~/.claude/settings.json` 的 `effortLevel`；`high` 紫、`medium`/`low` 灰 |
+| Vim mode | `N` | 僅在 vim mode 啟用時顯示於最左；`I` 插入（綠）／`V` 視覺（紫）／`N` 一般（灰） |
+| 模型名稱 | `Opus 4.8` | 目前 Claude 模型，去除 `Claude ` 前綴與 `(...)` 後綴（藍） |
+| Workspace | `ericcai/.claude` | 目前工作目錄；若為 project 子資料夾則顯示 `project/sub/path`（青） |
+| Git branch | ` main` | 目前分支；有未提交變更時加橘色 `*`；無分支但有 worktree 時改顯示 worktree 名稱（黃） |
+| Repo | `owner/name` | 僅在「有 repo 資訊且無 PR」時顯示（天藍） |
+| PR | `✔ #1234` | 依 review state：`✔` approved（綠）／`✎` changes requested（橘）／`⊘` draft（灰）／`⌥` open（天藍） |
+| Context gauge | `▪▪▪▪▪▪▫▫▫▫` | 10 格長條，顯示剩餘 context 比例（>50% 綠、26–50% 黃、11–25% 橘、≤10% 紅） |
+| 剩餘百分比 | `62%` | context window 剩餘百分比 |
+| Effort level | `◆ xhigh` | 優先讀 stdin JSON 的 `effort.level`，否則 fallback `~/.claude/settings.json` 的 `effortLevel`；`xhigh`/`max` ◆、`high` ◈（紫）、`medium` ◇、`low` ◌（灰） |
+| Output style | `explanatory` | 非 `default` 時才顯示（淡灰） |
 
 ### 用量面板（第 2 行起）
 
@@ -52,6 +56,7 @@ statusline 會即時顯示下列資訊，分為兩個區塊：**主狀態列**�
 - [jq](https://jqlang.github.io/jq/) — JSON processor
 - [curl](https://curl.se/) — HTTP client
 - [git](https://git-scm.com/) — version control
+- A **Powerline / Nerd Font** (e.g. MesloLGS NF, FiraCode Nerd Font) — required for the `` / `` dividers and the `` git glyph; without one they render as tofu boxes
 
 ## Install
 
